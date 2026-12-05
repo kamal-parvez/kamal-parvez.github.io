@@ -443,6 +443,7 @@
                     </div>
                 </div>
 
+                <!--
                 <div class="project-card">
                     <div class="project-header">
                         <h3>Customer Service Agent</h3>
@@ -460,7 +461,9 @@
                         </ul>
                     </div>
                 </div>
+                -->
 
+                <!--
                 <div class="project-card">
                     <div class="project-header">
                         <h3>Chart Reflection Agent</h3>
@@ -474,6 +477,25 @@
                         <ul>
                             <li>Generates chart code from a natural-language instruction and executes it against the dataset with <strong>matplotlib</strong> to render a first version of the chart</li>
                             <li>Sends that chart image and its code to a <strong>vision-capable LLM</strong> for critique, then regenerates improved code based on its own feedback</li>
+                        </ul>
+                    </div>
+                </div>
+                -->
+
+                <div class="project-card">
+                    <div class="project-header">
+                        <h3>Data Analyst Agent</h3>
+                        <div class="project-tech">Python, Ollama, pandas, matplotlib, Streamlit</div>
+                    </div>
+                    <div class="project-body">
+                        <div class="research-links">
+                            <a href="https://github.com/kamal-parvez/data-analyst-agent" target="_blank" rel="noopener" class="research-link">GitHub</a>
+                        </div>
+                        <p>An agent that lets you upload a CSV, ask questions about it in plain English, and get back answers and charts.</p>
+                        <ul>
+                            <li>Used a local LLM (qwen3.5:4b) to write <strong>pandas code</strong> for each question, giving it only the column names, summary stats, and a few sample rows</li>
+                            <li>Ran the generated code in a <strong>restricted subprocess</strong> with limited imports and CPU, memory, and time limits, and retried failed code by telling the model what went wrong</li>
+                            <li>Added a <strong>chart reflection</strong> step where a vision model (gemma3:12b) reviews each chart and supplies corrected code if it needs a fix</li>
                         </ul>
                     </div>
                 </div>
