@@ -292,36 +292,34 @@
                         <a href="https://dl.acm.org/doi/abs/10.1145/3757347.3759138" target="_blank" rel="noopener" class="research-link">📄 Paper</a>
                         <a href="https://github.com/sbu-fsl/IOCov" target="_blank" rel="noopener" class="research-link">💻 GitHub</a>
                     </div>
+                    <p class="period">February 2025 – June 2025</p>
+                    <p><strong>My contributions:</strong></p>
                     <ul class="research-details">
-                        <li>Developed and maintained Linux kernel modules (<code>cow_brd</code>, <code>disk_wrapper</code>)
-                            across a major kernel version change (v5.6 to v6.12)</li>
-                        <li>Replaced deprecated radix tree APIs with <strong>xarray</strong> and refactored block device registration
-                            to match updated kernel interfaces, ensuring compatibility with modern kernel architecture</li>
-                        <li>Built automated <strong>crash-consistency testing infrastructure</strong> across multiple Linux file systems
-                            (ext4, Btrfs, XFS), enabling systematic validation of file system correctness under failure conditions</li>
-                        <li>Debugged runtime kernel failures using <strong>GDB</strong>, <strong>dmesg</strong>, and <strong>ftrace</strong>,
-                            performing deep kernel-level analysis to identify and resolve complex issues</li>
-                        <li>Wrote Python reporting scripts to collect, normalize, and analyze I/O coverage results across different
-                            file systems, generating actionable insights for the research lab</li>
+                        <li>Ported the lab's kernel modules (<code>cow_brd</code>, <code>disk_wrapper</code>) from Linux <strong>v5.6 to v6.12</strong>, updating them for the new kernel interfaces</li>
+                        <li>Replaced the deprecated radix tree with <strong>xarray</strong> and updated block device registration to match modern kernel APIs</li>
+                        <li>This let CM-IOCov, our enhanced testing tool, run on a current kernel rather than only v5.6, so the bugs found could be shown to still exist in modern Linux</li>
+                        <li>Ran the crash-consistency experiments on v6.12, confirming the bugs are still present and that our method finds about <strong>74% more failures</strong> than the original CrashMonkey on that kernel</li>
+                        <li>Debugged runtime kernel failures using <strong>GDB</strong>, <strong>dmesg</strong>, and <strong>ftrace</strong></li>
+                        <li>Ran the experiments across file systems and built <strong>Python analysis scripts</strong> to collect, normalize, and report the results</li>
                     </ul>
                 </div>
 
                 <div class="research-project">
-                    <h4>Tiered Memory Management Systems</h4>
+                    <h4>Tiered Memory Management (CXL): Improving DAMON Access Detection</h4>
+                    <p class="period">August 2025 – April 2026</p>
                     <ul class="research-details">
-                        <li>Prototyped kernel-level modifications to the <strong>Linux DAMON subsystem</strong>, introducing
-                            TLB invalidation-based sampling to improve hot/cold page classification for tiered, heterogeneous memory hardware</li>
-                        <li>Built multi-node, multi-tier memory emulation with <strong>QEMU</strong> across separate NUMA nodes,
-                            configuring DRAM as the fast tier and Persistent Memory as the slow tier</li>
-                        <li>Developed Python benchmarking scripts to measure <strong>page-migration latency and overhead</strong>,
-                            providing quantitative analysis of memory tier performance characteristics</li>
-                        <li>Worked with <strong>NUMA architecture</strong> and heterogeneous memory configurations to optimize
-                            memory access patterns and reduce performance degradation</li>
+                        <li>Targeted better hot/cold page classification for systems with heterogeneous, CXL-based memory tiers</li>
+                        <li>Hypothesized that DAMON (the Linux kernel's data access monitor) undercounts accesses because cached TLB translations hide them, and that flushing TLB entries during its sampling phase forces a page table walk that exposes real accesses</li>
+                        <li>Prototyped this as a <strong>Linux kernel modification</strong> and built a multi-node <strong>QEMU</strong> emulation with DRAM and persistent memory tiers to test it</li>
+                        <li><strong>Accuracy:</strong> with synthetic workloads of known ground truth and a working set larger than DRAM, at 10% truly hot data stock DAMON detected only 0.3–1.7% of it, versus 6.7–7.8% with the modified version</li>
+                        <li><strong>Graph workloads:</strong> cut execution-time overhead by roughly a third relative to stock DAMON (BFS: 34.1% to 22.9% of baseline time; PageRank: 31.6% to 20.8%)</li>
+                        <li><strong>Other workloads:</strong> Liblinear improved modestly (about 2% faster), while GUPS and Redis saw no benefit or were slightly worse (Redis throughput 1.05x to 0.84x of baseline), likely because the added TLB-flush cost outweighs the accuracy gain for their more randomized access patterns</li>
                     </ul>
                 </div>
 
                 <div class="research-project">
                     <h4>FOUNT: Systems Courselets Development</h4>
+                    <p class="period">June 2025 – July 2025</p>
                     <ul class="research-details">
                         <li>Developed 12 hands-on Jupyter-based courselets covering <strong>NFS</strong>, <strong>storage caching</strong>,
                             <strong>Btrfs</strong>, <strong>XFS</strong>, and file system internals</li>
@@ -747,6 +745,7 @@
                         <li>Introduced input and output coverage, metrics based on which system call arguments and return values are exercised, as a better signal for what testing actually catches</li>
                         <li>Built the <strong>IOCov</strong> framework to compute these metrics with minimal overhead, and used it to extend the CrashMonkey testing tool into CM-IOCov</li>
                         <li>CM-IOCov found 2.1x to 12.9x more crash-consistency bugs than CrashMonkey alone</li>
+                        <li><strong>My contribution:</strong> ported the lab's <code>cow_brd</code> and <code>disk_wrapper</code> kernel modules from Linux v5.6 to v6.12 (xarray replacing the deprecated radix tree, updated block device registration), then ran the crash-consistency experiments on v6.12 and built the Python analysis scripts. This showed the bugs persist on a modern kernel, where CM-IOCov finds about 74% more failures than CrashMonkey</li>
                     </ul>
                 </div>
 
